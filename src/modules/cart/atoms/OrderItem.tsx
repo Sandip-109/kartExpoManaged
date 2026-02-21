@@ -15,9 +15,7 @@ const OrderItem = ({ item }: any) => {
                 <Text style={styles.itemDetails}>
                     {item?.price} x {item?.quantity}
                 </Text>
-                <Text style={styles.itemTotal}>
-                    Total: ${item.price * item.quantity}
-                </Text>
+                <Text style={styles.itemTotal}>Total: ${item.totalPrice}</Text>
             </View>
         </View>
     );

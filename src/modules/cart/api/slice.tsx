@@ -31,8 +31,7 @@ export const cartSlice = createSlice({
             );
             if (existingItem) {
                 existingItem.quantity++;
-                existingItem.totalPrice +=
-                    newItem.price * existingItem.quantity;
+                existingItem.totalPrice += newItem.price;
             } else {
                 state.items.push({
                     ...newItem,
