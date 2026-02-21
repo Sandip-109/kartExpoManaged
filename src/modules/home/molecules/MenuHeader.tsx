@@ -4,9 +4,11 @@ import Animated, {
     interpolate,
     useAnimatedStyle,
 } from "react-native-reanimated";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { menuData } from "@/utils/db";
 import MenuItem from "../atoms/MenuItem";
+import Icon from "@/components/atoms/Icon";
+import { RFValue } from "react-native-responsive-fontsize";
+import { Colors } from "@/utils/Constants";
 
 type MenuHeaderProps = {
     scrollY: any;
@@ -32,6 +34,19 @@ const MenuHeader = ({ scrollY }: MenuHeaderProps) => {
                     />
                 ))}
             </View>
+
+            <View style={styles.addressContainer}>
+                <Icon size={16} name="home" iconFamily="Ionicons" />
+                <Text style={styles.homeText}>HOME</Text>
+                <Text numberOfLines={1} style={styles.addressText}>
+                    43 High Stack, Noida, San Andreas, C/21-2323 Lucknow
+                </Text>
+                <Icon
+                    size={16}
+                    name="chevron-forward-sharp"
+                    iconFamily="Ionicons"
+                />
+            </View>
         </Animated.View>
     );
 };
@@ -45,6 +60,22 @@ const styles = StyleSheet.create({
         justifyContent: "space-between",
         alignItems: "center",
         marginVertical: 5,
+    },
+    addressContainer: {
+        flexDirection: "row",
+        alignItems: "center",
+        marginVertical: 5,
+    },
+    homeText: {
+        marginHorizontal: 5,
+        fontWeight: "bold",
+        color: Colors.text,
+        fontSize: RFValue(10),
+    },
+    addressText: {
+        flex: 1,
+        color: Colors.text,
+        fontSize: RFValue(9),
     },
 });
 

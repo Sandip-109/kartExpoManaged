@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Platform } from "react-native";
+import { View, StyleSheet } from "react-native";
 import React from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, {
@@ -8,6 +8,8 @@ import Animated, {
 } from "react-native-reanimated";
 import { screenHeight } from "@/utils/Constants";
 import MenuHeader from "./molecules/MenuHeader";
+import SearchBar from "./molecules/SearchBar";
+import MainList from "./templates/MainList";
 
 const Home = () => {
     const { top } = useSafeAreaInsets();
@@ -27,19 +29,21 @@ const Home = () => {
     }, []);
 
     return (
-        <View style={styles.container}>
-            <View
-                style={{ height: Platform.select({ ios: 0, android: top }) }}
-            />
+        <View style={[styles.container]}>
             <Animated.View style={[moveUpStyle]}>
                 <View>
-                    <MenuHeader scrollY={scrollYGlobal} />
+                    <View style={{ paddingTop: top, backgroundColor: "#fff" }}>
+                        <MenuHeader scrollY={scrollYGlobal} />
+                    </View>
+                    <SearchBar />
                 </View>
             </Animated.View>
 
-            <Animated.View style={[moveUpStyle, { height: screenHeight }]} />
-
-            <Animated.View />
+            <Animated.View
+                style={[moveUpStyle, { height: screenHeight * 0.8 }]}
+            >
+                <MainList scrollYGlobal={scrollYGlobal} />
+            </Animated.View>
         </View>
     );
 };

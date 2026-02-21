@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Image } from "react-native";
+import { View, StyleSheet, Image } from "react-native";
 import React, { useEffect } from "react";
 import { Colors, screenHeight, screenWidth } from "@/utils/Constants";
 import { useFonts } from "expo-font";
