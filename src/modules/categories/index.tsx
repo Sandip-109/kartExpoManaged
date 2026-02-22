@@ -10,10 +10,7 @@ import {
 import React, { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/store/reduxHook";
 import { getCategories } from "./api/actions";
-import {
-    SafeAreaView,
-    useSafeAreaInsets,
-} from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { RFValue } from "react-native-responsive-fontsize";
 import { FONTS } from "@/utils/Constants";
 import { navigate } from "@/navigation/NavigationUtil";

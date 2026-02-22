@@ -1,9 +1,10 @@
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, View } from "react-native";
 import { useState } from "react";
 import { screenWidth } from "@/utils/Constants";
 import Carousel from "react-native-reanimated-carousel";
 import FlimSlip from "../molecules/FlimSlip";
 import Dots from "../atoms/Dots";
+import { useSharedValue } from "react-native-reanimated";
 
 interface AdCarouselData {
     data: { image_uri: any }[];
@@ -11,6 +12,7 @@ interface AdCarouselData {
 
 const AdCarousel = ({ data }: { data: AdCarouselData }) => {
     const [active, setActive] = useState(0);
+
     const baseOptions = {
         vertical: false,
         width: screenWidth,

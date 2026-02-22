@@ -5,7 +5,6 @@ import {
     Modal,
     Platform,
     ScrollView,
-    StyleSheet,
     Text,
     TextInput,
     TouchableOpacity,
@@ -153,5 +152,3 @@ const LoginModal = ({ visible, onClose }: LoginModalProps) => {
 };
 
 export default LoginModal;
-
-const styles = StyleSheet.create({});
