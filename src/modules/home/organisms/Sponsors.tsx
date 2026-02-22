@@ -3,11 +3,15 @@ import React from "react";
 import { screenWidth } from "@/utils/Constants";
 import { navigate } from "@/navigation/NavigationUtil";
 
-const Sponsors = ({ data }: any) => {
+interface SponsorsData {
+    data: { image_uri: string }[];
+}
+
+const Sponsors = ({ data }: { data: SponsorsData }) => {
     return (
         <Pressable
             style={styles.container}
-            onPress={() => navigate("Categories")}
+            onPress={() => navigate("MainNavigator", { screen: "Categories" })}
         >
             <Image
                 style={styles.img}

@@ -9,8 +9,9 @@ import {
 import { Colors } from "@/utils/Constants";
 import { RFValue } from "react-native-responsive-fontsize";
 import Icon from "@/components/atoms/Icon";
+import { Product } from "@/types/models";
 
-const UniversalAdd = ({ item }: any) => {
+const UniversalAdd = ({ item }: { item: Product }) => {
     const count = useAppSelector(selectItemCountById(item._id));
     const dispatch = useAppDispatch();
 
@@ -31,6 +32,7 @@ const UniversalAdd = ({ item }: any) => {
             :   <View style={styles.counterContainer}>
                     <TouchableOpacity
                         onPress={() => dispatch(removeItem(item))}
+                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                     >
                         <Icon
                             color="#fff"
@@ -39,7 +41,10 @@ const UniversalAdd = ({ item }: any) => {
                         />
                     </TouchableOpacity>
                     <Text style={styles.text}>{count}</Text>
-                    <TouchableOpacity onPress={() => dispatch(addItem(item))}>
+                    <TouchableOpacity
+                        onPress={() => dispatch(addItem(item))}
+                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                    >
                         <Icon
                             color="#fff"
                             name="plus"

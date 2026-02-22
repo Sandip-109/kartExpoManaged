@@ -1,11 +1,12 @@
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import React from "react";
+import React, { memo } from "react";
 import { navigate } from "@/navigation/NavigationUtil";
 import Icon from "@/components/atoms/Icon";
 import { RFValue } from "react-native-responsive-fontsize";
 import UniversalAdd from "./UniversalAdd";
+import { Product } from "@/types/models";
 
-const ProductItem = ({ item, isOdd }: any) => {
+const ProductItem = ({ item, isOdd }: { item: Product; isOdd: boolean }) => {
     return (
         <View style={[styles.productCard, { marginRight: isOdd ? 0 : 10 }]}>
             <View style={styles.imageContainer}>
@@ -58,7 +59,7 @@ const ProductItem = ({ item, isOdd }: any) => {
         </View>
     );
 };
-export default ProductItem;
+export default memo(ProductItem);
 
 const styles = StyleSheet.create({
     productCard: {

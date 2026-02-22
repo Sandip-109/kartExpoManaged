@@ -11,7 +11,16 @@ import { RFValue } from "react-native-responsive-fontsize";
 import { FONTS, screenWidth } from "@/utils/Constants";
 import { navigate } from "@/navigation/NavigationUtil";
 
-const AnimatedHorizontalList = ({ data }: any) => {
+interface AnimatedHorizontalListData {
+    title: string;
+    data: { id: string; image_uri: string }[];
+}
+
+const AnimatedHorizontalList = ({
+    data,
+}: {
+    data: AnimatedHorizontalListData;
+}) => {
     return (
         <View style={styles.container}>
             <Text style={styles.textStyle}>{data?.title}</Text>
@@ -23,7 +32,11 @@ const AnimatedHorizontalList = ({ data }: any) => {
                     <Pressable
                         key={index}
                         style={styles.imgContainer}
-                        onPress={() => navigate("Categories")}
+                        onPress={() =>
+                            navigate("MainNavigator", {
+                                screen: "Categories",
+                            })
+                        }
                     >
                         <Image
                             source={{ uri: item.image_uri }}

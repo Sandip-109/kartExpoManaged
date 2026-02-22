@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet } from "react-native";
 import React, { useState } from "react";
 import Animated, {
+    SharedValue,
     interpolate,
     useAnimatedStyle,
 } from "react-native-reanimated";
@@ -11,7 +12,7 @@ import { RFValue } from "react-native-responsive-fontsize";
 import { Colors } from "@/utils/Constants";
 
 type MenuHeaderProps = {
-    scrollY: any;
+    scrollY: SharedValue<number>;
 };
 
 const MenuHeader = ({ scrollY }: MenuHeaderProps) => {

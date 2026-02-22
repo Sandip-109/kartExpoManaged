@@ -1,6 +1,5 @@
 import {
     ActivityIndicator,
-    Animated,
     FlatList,
     NativeScrollEvent,
     NativeSyntheticEvent,
@@ -16,6 +15,7 @@ import Sponsors from "../organisms/Sponsors";
 import VerticalList from "../organisms/VerticalList";
 import HorizontalList from "../organisms/HorizontalList";
 import AnimatedHorizontalList from "../organisms/AnimatedHorizontalList";
+import { SharedValue } from "react-native-reanimated";
 
 const sectionComponents: { [key: string]: React.ComponentType<any> } = {
     ad_carousal: AdCarousel,
@@ -27,12 +27,13 @@ const sectionComponents: { [key: string]: React.ComponentType<any> } = {
 };
 
 type MainListProps = {
-    scrollYGlobal: any;
+    scrollYGlobal: SharedValue<number>;
+    headerHeight: number;
 };
 
 const PAGE_SIZE = 4;
 
-const MainList = ({ scrollYGlobal }: MainListProps) => {
+const MainList = ({ scrollYGlobal, headerHeight }: MainListProps) => {
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [data, setData] = useState(fullData.slice(0, PAGE_SIZE));
     const [currentPage, setCurrentPage] = useState(1);
@@ -70,7 +71,11 @@ const MainList = ({ scrollYGlobal }: MainListProps) => {
         }, 4000);
     };
 
-    const renderItem = ({ item }: any) => {
+    const renderItem = ({
+        item,
+    }: {
+        item: { type: string; [key: string]: any };
+    }) => {
         const SectionComponent = sectionComponents[item.type];
         return SectionComponent ? <SectionComponent data={item} /> : null;
     };
@@ -93,6 +98,7 @@ const MainList = ({ scrollYGlobal }: MainListProps) => {
             onEndReachedThreshold={0.5}
             nestedScrollEnabled
             contentContainerStyle={{
+                paddingTop: headerHeight,
                 paddingBottom: Platform.OS === "android" ? 200 : 300,
             }}
             showsVerticalScrollIndicator={false}

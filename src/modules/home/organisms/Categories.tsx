@@ -11,11 +11,21 @@ import { navigate } from "@/navigation/NavigationUtil";
 import { Colors, screenWidth } from "@/utils/Constants";
 import { RFValue } from "react-native-responsive-fontsize";
 
-const Categories = ({ data }: any) => {
-    const renderItem = ({ item }: any) => {
+interface CategoriesData {
+    data: { id: string; image_uri: string; name: string }[];
+}
+
+const Categories = ({ data }: { data: CategoriesData }) => {
+    const renderItem = ({
+        item,
+    }: {
+        item: { id: string; image_uri: string; name: string };
+    }) => {
         return (
             <Pressable
-                onPress={() => navigate("Categories")}
+                onPress={() =>
+                    navigate("MainNavigator", { screen: "Categories" })
+                }
                 style={styles.itemContainer}
             >
                 <Image

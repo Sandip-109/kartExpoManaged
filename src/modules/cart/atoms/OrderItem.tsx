@@ -2,13 +2,16 @@ import { Image, StyleSheet, Text, View } from "react-native";
 import React from "react";
 import UniversalAdd from "@/modules/products/atoms/UniversalAdd";
 import { RFValue } from "react-native-responsive-fontsize";
+import { CartItem as CartItemType } from "../api/slice";
+import { Product } from "@/types/models";
 
-const OrderItem = ({ item }: any) => {
+const OrderItem = ({ item }: { item: CartItemType }) => {
     return (
         <View style={styles.flexRow}>
             <View style={styles.imageContainer}>
                 <Image source={{ uri: item?.image_uri }} style={styles.img} />
-                <UniversalAdd item={item} />
+                {/* mapping CartItem back simply by spreading to satisfy Product expectations for UniversalAdd */}
+                <UniversalAdd item={{ ...item } as unknown as Product} />
             </View>
             <View style={styles.itemContainer}>
                 <Text style={styles.itemName}>{item?.name}</Text>

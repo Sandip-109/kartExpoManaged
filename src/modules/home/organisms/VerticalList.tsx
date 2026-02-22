@@ -12,7 +12,14 @@ import { RFValue } from "react-native-responsive-fontsize";
 import Icon from "@/components/atoms/Icon";
 import { navigate } from "@/navigation/NavigationUtil";
 
-const VerticalList = ({ data }: any) => {
+interface VerticalListData {
+    bgColor: string;
+    btnColor: string;
+    title: string;
+    data: { id: string; image_uri: string; title: string; subTitle: string }[];
+}
+
+const VerticalList = ({ data }: { data: VerticalListData }) => {
     return (
         <View style={styles.container}>
             <View
@@ -25,7 +32,9 @@ const VerticalList = ({ data }: any) => {
 
             <Pressable
                 style={[styles.button, { backgroundColor: data?.btnColor }]}
-                onPress={() => navigate("Categories")}
+                onPress={() =>
+                    navigate("MainNavigator", { screen: "Categories" })
+                }
             >
                 <Text style={styles.buttonText}>Explore More</Text>
                 <Icon
@@ -44,7 +53,9 @@ const VerticalList = ({ data }: any) => {
                     <Pressable
                         style={styles.itemContainer}
                         onPress={() => {
-                            navigate("Categories");
+                            navigate("MainNavigator", {
+                                screen: "Categories",
+                            });
                         }}
                     >
                         <Image
@@ -92,7 +103,7 @@ const styles = StyleSheet.create({
         marginVertical: 15,
     },
     buttonText: {
-        fontFamily: "400",
+        fontWeight: "400",
         color: "#fff",
         fontSize: RFValue(12),
     },

@@ -3,13 +3,17 @@ import { GET_HOME_CONTENT } from "./constants";
 import { setData, setError, setLoading } from "./slice";
 import { call, put, takeEvery } from "redux-saga/effects";
 
-function* fetchApiDataSaga(): any {
+function* fetchApiDataSaga(): Generator<any, void, any> {
     try {
         yield put(setLoading(true));
         const data = yield call(fetchApiData);
         yield put(setData(data));
-    } catch (error: any) {
-        yield put(setError(error.message));
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            yield put(setError(error.message));
+        } else {
+            yield put(setError("An unknown error occurred"));
+        }
     }
 }
 

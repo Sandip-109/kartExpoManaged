@@ -3,18 +3,17 @@ import React, { useEffect, useState } from "react";
 import { getProductsByCategory } from "./api/getProducts";
 import { screenHeight } from "@/utils/Constants";
 import { RFValue } from "react-native-responsive-fontsize";
-import {
-    SafeAreaView,
-    useSafeAreaInsets,
-} from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import SearchBar from "./atoms/SearchBar";
 import ProductItem from "./atoms/ProductItem";
 import { useAppSelector } from "@/store/reduxHook";
 import { selectTotalItemsInCart } from "../cart/api/slice";
+import { Product } from "@/types/models";
+import type { ProductsScreenProps } from "@/navigation/types";
 
-const Products = ({ route }: any) => {
+const Products = ({ route }: ProductsScreenProps) => {
     const category = route.params;
-    const [products, setProducts] = useState<any[]>([]);
+    const [products, setProducts] = useState<Product[]>([]);
 
     const count = useAppSelector(selectTotalItemsInCart);
 
@@ -29,7 +28,7 @@ const Products = ({ route }: any) => {
         }
     }, [category?.id]);
 
-    const renderItem = ({ item, index }: any) => {
+    const renderItem = ({ item, index }: { item: Product; index: number }) => {
         const isOdd = index % 2 !== 0;
         return <ProductItem isOdd={isOdd} item={item} />;
     };

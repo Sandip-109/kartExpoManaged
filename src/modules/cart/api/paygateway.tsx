@@ -3,6 +3,7 @@ import { BASE_URL } from "@/store/config";
 import axios from "axios";
 import { NativeModules } from "react-native";
 import RazorpayCheckout from "react-native-razorpay";
+import { CartItem } from "./slice";
 
 const isRazorpayAvailable = !!NativeModules.RNRazorpayCheckout;
 
@@ -22,7 +23,7 @@ export const createOrder = async (
     key: string,
     amount: number,
     order_id: string,
-    cart: any,
+    cart: CartItem[],
     userId: string,
     address: string,
 ) => {
@@ -62,11 +63,17 @@ export const createOrder = async (
                 address,
             });
             navigate("PaymentSuccess", { price: amount / 100, address });
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.log(error);
+            if (error instanceof Error) {
+                return {
+                    type: "error",
+                    message: "Payment failed",
+                };
+            }
             return {
                 type: "error",
-                message: error?.description || "Payment failed",
+                message: "Payment failed",
             };
         }
     } catch (error) {

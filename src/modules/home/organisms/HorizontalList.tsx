@@ -11,7 +11,12 @@ import { screenWidth } from "@/utils/Constants";
 import { RFValue } from "react-native-responsive-fontsize";
 import { navigate } from "@/navigation/NavigationUtil";
 
-const HorizontalList = ({ data }: any) => {
+interface HorizontalListData {
+    title: string;
+    data: { id: string; image_uri: string }[];
+}
+
+const HorizontalList = ({ data }: { data: HorizontalListData }) => {
     return (
         <View style={styles.container}>
             <Text style={styles.textStyle}>{data?.title}</Text>
@@ -21,7 +26,13 @@ const HorizontalList = ({ data }: any) => {
                 horizontal
                 style={{ paddingHorizontal: 15 }}
                 renderItem={({ item }) => (
-                    <Pressable onPress={() => navigate("Categories")}>
+                    <Pressable
+                        onPress={() =>
+                            navigate("MainNavigator", {
+                                screen: "Categories",
+                            })
+                        }
+                    >
                         <Image
                             source={{ uri: item?.image_uri }}
                             style={styles.image}
